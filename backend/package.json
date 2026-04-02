@@ -1,0 +1,13 @@
+{
+  "name": "e2e-chat-backend",
+  "version": "1.0.0",
+  "description": "Blind relay server for E2E chat",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^5.2.1",
+    "ws": "^8.16.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
