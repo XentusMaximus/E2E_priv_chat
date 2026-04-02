@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostChat - Truly Private Messaging</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="incomingCallPopup" style="display: none; align-items: center; justify-content: space-between; background: var(--bg-card); border: 2px solid var(--color-purple); border-radius: 8px; padding: 1rem; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); min-width: 300px;">
+        <p style="margin: 0; font-weight: bold; color: var(--text-main);">📞 Incoming Call...</p>
+        <div style="display: flex; gap: 10px;">
+            <button id="acceptCallBtn" style="background: var(--color-green); border-color: var(--color-green); padding: 0.5rem 1rem;">Accept</button>
+            <button id="declineCallBtn" style="background: #ef4444; border-color: #ef4444; padding: 0.5rem 1rem;">Decline</button>
+        </div>
+    </div>
+    <div class="container">
+        <h2>Secure E2E Relay Setup</h2>
+        <div style="margin-bottom: 1.5rem;">
+            <p style="color: var(--text-muted); font-size: 0.9em; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                Share this link to securely connect:
+                <select id="linkTypeSelect" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">
+                    <option value="raw">Current Mode</option>
+                </select>
+            </p>
+            <input type="text" id="inviteLink" readonly style="width: 100%; border-color: var(--color-purple); font-size: 0.85em;" onclick="this.select()">
+        </div>
+        <div class="controls">
+            <input type="text" id="username" placeholder="Username" value="Anonymous">
+            <select id="micSelect" title="Select Microphone" style="flex: 0 0 auto; max-width: 140px;">
+                <option value="">🎤 Default</option>
+            </select>
+            <button id="callBtn" disabled aria-label="Start Voice Call" title="Start voice call" style="flex: 0 0 auto; border-radius: 50%; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center;">📞</button>
+            <button id="muteBtn" disabled aria-label="Mute/Unmute" title="Mute/Unmute" style="flex: 0 0 auto; border-radius: 50%; width: 44px; height: 44px; padding: 0; display: none; align-items: center; justify-content: center;">🎤</button>     
+            <button id="screenShareBtn" disabled aria-label="Share Screen" title="Share Screen" style="flex: 0 0 auto; border-radius: 50%; width: 44px; height: 44px; padding: 0; display: none; align-items: center; justify-content: center;">📺</button>
+            <button id="pipBtn" title="Pop Out Screen" style="flex: 0 0 auto; border-radius: 50%; width: 44px; height: 44px; padding: 0; display: none; align-items: center; justify-content: center;">🪟</button>
+            <button id="endCallBtn" disabled aria-label="End Voice Call" title="End voice call" style="flex: 0 0 auto; border-radius: 50%; width: 44px; height: 44px; padding: 0; display: none; align-items: center; justify-content: center; background: #ef4444; border-color: #ef4444;">🛑</button>
+        </div>
+        <div class="controls">
+            <input type="text" id="msg" placeholder="Type a message..." disabled>
+            <button id="sendBtn" disabled>Send</button>
+        </div>
+        <div id="log"></div>
+        <video id="remoteVideo" autoplay playsinline style="width: 100%; border-radius: 8px; margin-top: 1rem; display: none; background: #000; border: 1px solid var(--border-card);"></video>
+        <audio id="remoteAudio" autoplay></audio>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

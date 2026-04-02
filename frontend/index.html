@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostChat - Truly Private Messaging</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-color: #000000;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #27272a;
+            --accent-glow: rgba(88, 28, 135, 0.35); /* Darker purple glow */
+            --btn-bg: #4c1d95; /* Darker purple button */
+            --btn-hover: #5b21b6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Navigation */
+        nav {
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        header {
+            width: 100%;
+            max-width: 1200px;
+            padding: 8rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 60%);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            max-width: 900px;
+        }
+
+        header p {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-cta {
+            background: var(--btn-bg);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .hero-cta:hover {
+            transform: scale(1.05);
+            background: var(--btn-hover);
+            box-shadow: 0 4px 20px rgba(88, 28, 135, 0.6);
+        }
+
+        /* Features Section */
+        .section {
+            width: 100%;
+            max-width: 1200px;
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .section-header {
+            max-width: 600px;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">ghostchat</div>
+        <div class="nav-links">
+            <a href="#features">how it works</a>
+            <a href="chat.html" class="hero-cta" style="padding: 0.5rem 1.25rem; font-size: 0.9rem;">launch app</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Messaging that leaves nothing behind.</h1>
+        <p>End-to-end encrypted, anonymous, with no accounts, no logs, and no trace.</p>
+        <a href="chat.html" class="hero-cta">launch ghostchat</a>
+    </header>
+
+    <div class="section" id="features">
+        <div class="section-header">
+            <span class="section-label">HOW IT WORKS</span>
+            <h2>Everything private.<br>Nothing optional.</h2>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>End-to-End Encrypted</h3>
+                <p>Messages, voice calls, and screenshares are encrypted in your browser before leaving your device using AES-GCM 256. The server sees only an opaque encrypted blob.</p>
+            </div>
+            <div class="card">
+                <h3>No Accounts</h3>
+                <p>Your identity is a cryptographic key pair generated entirely in your browser. No email, no phone number, no sign-up.</p>
+            </div>
+            <div class="card">
+                <h3>Ephemeral by Default</h3>
+                <p>As soon as you close your tab, your session keys and messages vanish forever. Nothing is written to disk.</p>
+            </div>
+            <div class="card">
+                <h3>High Fidelity WebRTC</h3>
+                <p>Peer-to-peer voice calls and native-resolution screen sharing up to 60 FPS, with dynamic routing built right in.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <span class="section-label">PRIVACY GUARANTEE</span>
+            <h2>Nothing stored.<br>Nothing to give up.</h2>
+        </div>
+        
+        <div class="grid" style="grid-template-columns: 1fr; max-width: 800px; gap: 1rem;">
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2.5rem;">
+                <span style="font-weight: 500;">Message logs or history</span>
+                <span style="color: #ef4444; font-weight: 600;">✕ NEVER KEPT</span>
+            </div>
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2.5rem;">
+                <span style="font-weight: 500;">User accounts or identifiers</span>
+                <span style="color: #ef4444; font-weight: 600;">✕ NEVER KEPT</span>
+            </div>
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2.5rem;">
+                <span style="font-weight: 500;">Keys generated locally</span>
+                <span style="color: #10b981; font-weight: 600;">✓ GUARANTEED</span>
+            </div>
+        </div>
+    </div>
+
+    <header style="padding: 6rem 2rem 2rem 2rem; border-top: none; background: none;">
+        <h2 style="font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 2rem;">Start a conversation<br>that leaves no trace.</h2>
+        <a href="chat.html" class="hero-cta">launch ghostchat</a>
+    </header>
+
+    <footer>
+        <p>ghostchat — e2e encrypted · zero knowledge · anonymous</p>
+    </footer>
+</body>
+</html>
